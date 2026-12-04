@@ -1,0 +1,158 @@
+/* src/components/VehicleCard/VehicleCard.css */
+
+.premium-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-card:hover {
+  transform: translateY(-5px); /* Gentle float effect */
+  border-color: var(--accent-color);
+}
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* The sleek 'NEW' Badge */
+.new-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  z-index: 2;
+  letter-spacing: 1px;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.premium-card:hover .card-image {
+  opacity: 1;
+  transform: scale(1.03); /* Slight zoom on hover */
+}
+
+.card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.card-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.text-accent {
+  color: var(--accent-color);
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.card-specs {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.card-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-btn:hover {
+  background-color: rgba(229, 0, 0, 0.05); /* Very subtle red glow */
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+.vehicle-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.year-badge { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 5px; }
+.vehicle-name { font-size: 1.5rem; margin: 5px 0; }
+.vehicle-price { color: #ff0000; font-weight: bold; font-size: 1.2rem; }
+
+.specs-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+/* Step 2: the card is now a link */
+.vehicle-card-link {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.vehicle-card-link:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+}
+
+/* Photo size for the car cards (this rule used to live in ModelsPage.css) */
+.vehicle-card .card-img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;       /* fill the box without stretching the photo */
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.vehicle-card .card-content {
+  padding: 1rem 0 0;
+}

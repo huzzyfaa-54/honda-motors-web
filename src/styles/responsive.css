@@ -1,0 +1,112 @@
+/* src/styles/responsive.css
+   All the "small screen" rules in one place.
+   768px and below = tablets and phones. */
+
+@media (max-width: 768px) {
+  /* ---------- Navbar: hamburger menu ---------- */
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .menu-toggle {
+    display: block;              /* show the ☰ button */
+  }
+
+  .nav-menu {
+    display: none;               /* hide the links until the menu is opened */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    background: var(--nav-bg);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .nav-menu.open {
+    display: flex;               /* menuOpen = true -> show it */
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nav-links a,
+  .nav-link-btn {
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* ---------- Grids: one column on phones ---------- */
+  .vehicles-grid,
+  .why-grid,
+  .exp-grid,
+  .models-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-vehicles,
+  .new-arrivals {
+    padding: 4rem 5%;
+  }
+
+  .vehicles-header h2 {
+    font-size: 2rem;
+  }
+
+  /* ---------- Popups ---------- */
+  .specs-grid,
+  .details-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .td-content {
+    padding: 1.5rem;
+  }
+
+  /* ---------- Pages ---------- */
+  .about-hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .models-header h1,
+  .details-title {
+    font-size: 2rem;
+  }
+
+  .details-img {
+    height: 240px;
+  }
+
+  .dealers-layout {
+    grid-template-columns: 1fr;  /* list on top, map underneath */
+  }
+
+  .dealers-list {
+    max-height: none;
+  }
+
+  .dealers-map iframe {
+    height: 320px;
+  }
+
+  .account-table th,
+  .account-table td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,33 @@
+/* src/styles/light-theme.css
+   When ThemeProvider puts "light-mode" on <body>, these colors win.
+   Most components use the variables, so changing them here is enough. */
+
+body.light-mode {
+  --bg-main: #f4f4f5;
+  --bg-section: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #52525b;
+  --border-color: #d4d4d8;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* The light form error needs a darker red to be readable */
+body.light-mode .form-error {
+  color: #b30000;
+}
+
+/* These parts sit on top of dark photos, so they stay dark in light mode too.
+   Setting the variables again inside them makes everything inside use dark colors. */
+body.light-mode .premium-hero,
+body.light-mode .exp-card,
+body.light-mode .about-container {
+  --bg-main: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --border-color: #27272a;
+}
+
+body.light-mode .navbar {
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+}

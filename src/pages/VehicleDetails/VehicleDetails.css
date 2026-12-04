@@ -1,0 +1,92 @@
+/* src/pages/VehicleDetails/VehicleDetails.css */
+.details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 120px 2rem 4rem;   /* 120px on top so the fixed navbar doesn't cover it */
+  min-height: 60vh;
+  color: var(--text-primary);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--accent-color);
+}
+
+.details-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.details-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+.details-title {
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.details-price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.details-desc {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.details-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.details-specs li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.details-specs span {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.test-drive-btn {
+  background-color: var(--accent-color);
+  color: #fff;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.test-drive-btn:hover {
+  background-color: var(--accent-hover);
+}

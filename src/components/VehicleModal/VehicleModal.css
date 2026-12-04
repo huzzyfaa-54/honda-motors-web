@@ -1,0 +1,76 @@
+.modal-overlay {
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  z-index: 2000;
+  
+  /* ADD THIS: Forces the modal to handle scrolling instead of the page */
+  overflow-y: auto; 
+}
+.modal-content {
+  background: var(--bg-card); 
+  border: 1px solid var(--border-color); 
+  padding: 30px;
+  width: 90%; 
+  max-width: 500px; 
+  border-radius: 15px;
+  position: relative; 
+  color: var(--text-primary);
+  
+  /* ADD THIS: Ensures content inside modal scrolls if it's too long */
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.close-btn {
+  position: absolute; top: 10px; right: 10px; background: none;
+  border: none; color: var(--text-primary); font-size: 2rem; cursor: pointer;
+}
+.modal-content img { width: 100%; border-radius: 8px; margin-bottom: 20px; }
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.spec-item span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.spec-item strong {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+/* Step 5: button that goes to the details page to book a test drive */
+.modal-book-btn {
+  display: inline-block;
+  margin-top: 24px;
+  background: var(--accent-color);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.modal-book-btn:hover {
+  background: var(--accent-hover);
+}
