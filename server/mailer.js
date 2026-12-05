@@ -11,6 +11,7 @@ const transporter = smtpReady
       port,
       secure: port === 465, // port 465 = encrypted from the start
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      pool: true, // keep the connection to Gmail open and reuse it: later emails go out faster
     })
   : null;
 

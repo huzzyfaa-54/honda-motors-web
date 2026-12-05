@@ -1,6 +1,7 @@
 // src/pages/LoginPage/LoginPage.jsx
 // Login has 2 steps:
 //   1. username + password  -> the server emails a 6-digit code
+//                              (or logs in straight away on a trusted device)
 //   2. type the code        -> the server gives the login token
 import { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
@@ -8,10 +9,14 @@ import { apiFetch } from '../../api';
 import { useAuth } from '../../context/authContext';
 import './LoginPage.css';
 
+// The secret that marks this browser as trusted. Logout does NOT remove it.
+const DEVICE_KEY = 'honda-device-token';
+
 const LoginPage = () => {
   const [step, setStep] = useState('password'); // 'password' or 'code'
   const [formData, setFormData] = useState({ username: '', password: '' });
   const [code, setCode] = useState('');
+  const [rememberDevice, setRememberDevice] = useState(false);
   const [pending, setPending] = useState(null); // { username, email } after step 1
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
@@ -27,11 +32,19 @@ const LoginPage = () => {
   const requestCode = async () => {
     const result = await apiFetch('/api/login', {
       method: 'POST',
-      body: JSON.stringify(formData),
+      body: JSON.stringify({ ...formData, deviceToken: localStorage.getItem(DEVICE_KEY) || '' }),
     });
+
+    // Trusted device: the server logged us in without a code
+    if (result.token) {
+      login(result.token, result.user);
+      navigate(goTo, { replace: true });
+      return;
+    }
+
     setPending({ username: result.username, email: result.email });
     setStep('code');
-    setInfo(`We sent a 6-digit code to ${result.email}. It expires in 10 minutes.`);
+    setInfo(`We sent a 6-digit code to ${result.email}. It usually arrives within a minute.`);
   };
 
   const handlePasswordSubmit = async (e) => {
@@ -64,8 +77,10 @@ const LoginPage = () => {
     try {
       const result = await apiFetch('/api/login/verify', {
         method: 'POST',
-        body: JSON.stringify({ username: pending.username, code }),
+        body: JSON.stringify({ username: pending.username, code, rememberDevice }),
       });
+      // "Don't ask again": keep the device token for next time
+      if (result.deviceToken) localStorage.setItem(DEVICE_KEY, result.deviceToken);
       login(result.token, result.user); // save token + user in AuthProvider
       navigate(goTo, { replace: true });
     } catch (err) {
@@ -118,7 +133,7 @@ const LoginPage = () => {
           {error && <p className="form-error">{error}</p>}
 
           <button type="submit" className="login-button" disabled={loading}>
-            {loading ? 'Sending code...' : 'Continue'}
+            {loading ? 'Checking...' : 'Continue'}
           </button>
           <p className="login-switch">
             Don't have an account? <Link to="/signup">Sign up here</Link>
@@ -140,6 +155,15 @@ const LoginPage = () => {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} // digits only
             autoFocus
           />
+
+          <label className="remember-device">
+            <input
+              type="checkbox"
+              checked={rememberDevice}
+              onChange={(e) => setRememberDevice(e.target.checked)}
+            />
+            Don't ask for a code again on this device (30 days)
+          </label>
 
           {error && <p className="form-error">{error}</p>}
 
