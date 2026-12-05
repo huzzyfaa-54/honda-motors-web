@@ -80,3 +80,41 @@
 .login-switch a {
   color: #e60012;
 }
+/* ---------- Step 12: email code ---------- */
+.form-info {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 12px;
+  font-family: monospace;
+}
+
+.otp-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #e60012;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.link-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

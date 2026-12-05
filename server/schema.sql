@@ -10,8 +10,10 @@ USE honda_motors;
 CREATE TABLE IF NOT EXISTS users (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   username   VARCHAR(30)  NOT NULL UNIQUE,
+  email      VARCHAR(100) NOT NULL,          -- login codes are sent here (Step 12)
   password   VARCHAR(255) NOT NULL,          -- bcrypt hash, never the real password
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_email (email)
 );
 
 -- ---------- VEHICLES ----------
@@ -65,6 +67,19 @@ CREATE TABLE IF NOT EXISTS quote_requests (
   created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id)    REFERENCES users(id)    ON DELETE CASCADE,
   FOREIGN KEY (vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE
+);
+
+-- ---------- DEALERSHIPS (Step 6) ----------
+
+-- ---------- ONE-TIME LOGIN CODES (Step 12) ----------
+CREATE TABLE IF NOT EXISTS login_otps (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT          NOT NULL,
+  code_hash  VARCHAR(255) NOT NULL,              -- bcrypt hash of the 6-digit code
+  attempts   INT          NOT NULL DEFAULT 0,    -- wrong guesses so far
+  expires_at DATETIME     NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 -- ---------- DEALERSHIPS (Step 6) ----------

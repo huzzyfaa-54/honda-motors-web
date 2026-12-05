@@ -2,10 +2,13 @@
 // Small helper functions that check user input.
 // Each one returns an error message (string), or null if everything is fine.
 
-function validateSignup({ username, password }) {
-  if (!username || !password) return 'Username and password are required.';
+function validateSignup({ username, email, password }) {
+  if (!username || !email || !password) return 'Username, email and password are required.';
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
     return 'Username must be 3-20 characters: letters, numbers or _ only.';
+  }
+  if (email.length > 100 || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+    return 'Please enter a valid email address.';
   }
   if (password.length < 6) return 'Password must be at least 6 characters.';
   return null;
